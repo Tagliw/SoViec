@@ -9,14 +9,14 @@ Quản lý công văn, giao việc và theo dõi lịch họp. Sổ Việc lưu 
 | Hệ điều hành | Tệp trong mục Assets |
 | --- | --- |
 | Windows 10/11 x64 | `SoViec-1.0.0-Setup.exe` |
-| macOS trên Apple Silicon | `SoViec-1.0.0-macos-arm64.pkg` hoặc `SoViec-1.0.0-macos-arm64.dmg` |
+| macOS trên Apple Silicon | `SoViec-1.0.0-macos-arm64.dmg` |
 | Linux x86_64 đầy đủ | `SoViec-1.0.0-linux-x64-setup.tar.gz` |
 | Linux x86_64 không kèm mô hình chép lời và tóm tắt | `SoViec-1.0.0-linux-amd64.deb` hoặc `SoViec-1.0.0-linux-x64.AppImage` |
 
 Sao lưu dữ liệu trước khi cập nhật. Đối chiếu mã SHA-256 trước khi chạy bộ cài.
 
 - **Windows** mở tệp EXE. Bộ cài kiểm tra WebView2 và Visual C++ x64. Có thể cần quyền quản trị khi bổ sung thư viện.
-- **macOS** mở tệp PKG hoặc dùng DMG để kéo ứng dụng vào Applications. Khuyến nghị macOS 14 trở lên.
+- **macOS** mở tệp DMG để kéo ứng dụng vào Applications. Khuyến nghị macOS 14 trở lên.
 - **Linux** giải nén gói đầy đủ, vào thư mục `SoViec-Setup` rồi chạy `./setup-linux.sh`. Có thể cần kết nối mạng để bổ sung thư viện.
 
 ## Trang web

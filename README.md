@@ -1,39 +1,28 @@
-# Sổ Việc
+# Sổ Việc 1.0.0
 
-Bộ công cụ văn phòng tích hợp, hỗ trợ xử lý tài liệu, quản lý công việc và lập lịch công tác.
+Quản lý công văn, giao việc và theo dõi lịch họp. Sổ Việc lưu hồ sơ và bản ghi trên máy, hỗ trợ lập biên bản, xử lý PDF và định dạng tài liệu Word.
 
-**[Tải Sổ Việc cho macOS, Windows và Linux](https://github.com/Tagliw/SoViec/releases/latest)**
+[Trang giới thiệu](https://tagliw.github.io/SoViec/) · [Tải bản 1.0.0](https://github.com/Tagliw/SoViec/releases/tag/v1.0.0) · [Mã SHA-256](SHA256SUMS.txt)
 
-Trong mục **Assets**, chọn tệp phù hợp với máy của bạn.
+## Chọn bộ cài
 
-| Hệ điều hành | Bộ cài |
+| Hệ điều hành | Tệp trong mục Assets |
 | --- | --- |
-| Mac chip M | `SoViec.dmg` |
-| Mac Intel | `SoViec-Intel.dmg` |
-| Windows 64 bit | `SoViec-Setup-x64.exe` |
-| Windows 32 bit | `SoViec-Setup-x86.exe` |
-| Debian và Ubuntu | `.deb` cho amd64 hoặc arm64 |
-| Linux tùy chọn thư mục | `.run` cho amd64 hoặc arm64 |
+| Windows 10/11 x64 | `SoViec-1.0.0-Setup.exe` |
+| macOS trên Apple Silicon | `SoViec-1.0.0-macos-arm64.pkg` hoặc `SoViec-1.0.0-macos-arm64.dmg` |
+| Linux x86_64 đầy đủ | `SoViec-1.0.0-linux-x64-setup.tar.gz` |
+| Linux x86_64 không kèm mô hình chép lời và tóm tắt | `SoViec-1.0.0-linux-amd64.deb` hoặc `SoViec-1.0.0-linux-x64.AppImage` |
 
-## Cài đặt
+Sao lưu dữ liệu trước khi cập nhật. Đối chiếu mã SHA-256 trước khi chạy bộ cài.
 
-- **macOS** mở tệp DMG và chạy trình cài đặt. Yêu cầu macOS 11 trở lên với chip M, 13 trở lên với Intel. Bản ký cục bộ, chưa được Apple công chứng.
-- **Windows** cần .NET Framework 4.8 và Edge WebView2. Từ 0.1.1, bản x64 kèm Tesseract với dữ liệu vie và eng. Bản x86 cần cài Tesseract riêng. Một số thao tác PDF cần Poppler trong PATH. Bộ cài chưa ký Authenticode.
-- **Linux** dùng `sudo apt install ./soviec_0.1.1_amd64.deb` hoặc thay amd64 bằng arm64. Để tự chọn ổ cài, chạy `python3 ./soviec_0.1.1_amd64.run` bằng tài khoản thường với PyGObject, GTK 3, WebKitGTK 4.1 hoặc 4.0 từ 2.36, Tesseract và Poppler đã cài.
+- **Windows** mở tệp EXE. Bộ cài kiểm tra WebView2 và Visual C++ x64. Có thể cần quyền quản trị khi bổ sung thư viện.
+- **macOS** mở tệp PKG hoặc dùng DMG để kéo ứng dụng vào Applications. Khuyến nghị macOS 14 trở lên.
+- **Linux** giải nén gói đầy đủ, vào thư mục `SoViec-Setup` rồi chạy `./setup-linux.sh`. Có thể cần kết nối mạng để bổ sung thư viện.
 
-Đóng ứng dụng và sao lưu dữ liệu trước khi cập nhật. Tệp `SHA256SUMS.txt` chứa mã kiểm tra các gói tải xuống. Hai mục Source code do GitHub tạo chỉ chứa tài liệu của kho này.
+## Trang web
 
-Từ 0.1.1, để thử nhận dạng chữ viết tay tiếng Việt, tải thêm `SoViec-VietOCR.svocr` trong Assets. Chọn chế độ chữ viết tay trong Scan và nạp gói mỗi phiên. Cần WebView hỗ trợ WebAssembly SIMD. Nên khoanh riêng từng dòng và so lại kết quả với bản gốc.
+Kho này chứa mã trang giới thiệu. Để tải ứng dụng, chọn bộ cài trong Releases. Để xem trang tại chỗ, mở `index.html`. Khi mở bằng tệp cục bộ, các liên kết bộ cài trỏ tới thư mục SoViec-1.0.0-Windows, SoViec-1.0.0-macOS và SoViec-1.0.0-Linux đặt cạnh thư mục website.
 
-## Tính năng
-
-- **Scan & PDF** quét nhiều trang, nhận diện chữ, tách nền, gộp, tách và nén PDF.
-- **Format** định dạng văn bản hành chính, xem trước trang A4 và xuất Word.
-- **Lịch công tác** sắp xếp lịch, đặt nhắc việc và theo dõi sự kiện.
-- **Quản lý** ghi biên bản, giao việc, điểm danh và tổng hợp báo cáo.
-
-## Giấy phép
-
-Sổ Việc sử dụng [giấy phép MIT](LICENSE). Các thành phần bên thứ ba giữ giấy phép riêng, xem `THIRD-PARTY.txt` trong bản phát hành.
+Mã trang web dùng [giấy phép MIT](LICENSE). Các thành phần bên thứ ba giữ giấy phép riêng trong bộ cài.
 
 © 2026 Đoàn Nhật Minh

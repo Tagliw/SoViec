@@ -1,0 +1,612 @@
+<!DOCTYPE html><html lang="vi"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sổ Việc 1.0.0 | Quản lý văn bản, công việc và lịch họp</title>
+    <meta name="description" content="Theo dõi công văn và hạn xử lý, chép lời cuộc họp, quét tài liệu và định dạng Word. Tải Sổ Việc cho Windows, macOS và Linux.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="vi_VN">
+    <meta property="og:site_name" content="Sổ Việc">
+    <meta property="og:title" content="Sổ Việc 1.0.0 | Quản lý văn bản, công việc và lịch họp">
+    <meta property="og:description" content="Theo dõi công văn và hạn xử lý, chép lời cuộc họp, quét tài liệu và định dạng Word. Tải Sổ Việc cho Windows, macOS và Linux.">
+    <meta property="og:url" content="https://tagliw.github.io/SoViec/">
+    <meta property="og:image" content="https://tagliw.github.io/SoViec/assets/screen-dashboard-light.png">
+    <meta property="og:image:width" content="1400">
+    <meta property="og:image:height" content="900">
+    <meta property="og:image:alt" content="Điều hành – Lịch trong ngày và văn bản đến">
+    <link rel="icon" type="image/png" href="assets/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="main.js" defer=""></script>
+  </head>
+  <body>
+    <header class="header" id="header">
+      <div class="wrap header-row">
+        <a class="brand" href="#gioi-thieu" aria-label="Sổ Việc">
+          <img src="assets/icon.png" alt="" width="28" height="28">
+          <span class="brand-name">Sổ Việc</span>
+          <span class="ver">1.0.0</span>
+        </a>
+
+        <nav class="nav" aria-label="Menu chính">
+          <a href="#tinh-nang">Tính năng</a>
+          <a href="#cach-dung">Cách dùng</a>
+          <a href="#tai-xuong">Tải về</a>
+          <a href="#cau-hoi">Hỏi đáp</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="back-top" href="#gioi-thieu" aria-label="Lên đầu trang" title="Lên đầu trang">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5m-7 7 7-7 7 7"/></svg>
+          </a>
+          <a class="gh-link" href="https://github.com/Tagliw/SoViec" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <a class="btn btn-primary btn-sm" href="#tai-xuong">Tải Sổ Việc</a>
+        </div>
+      </div>
+      <div class="read-progress" aria-hidden="true"></div>
+    </header>
+
+    <main>
+      <section class="hero" id="gioi-thieu">
+        <div class="papers" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="wrap hero-grid">
+          <div>
+            <h1>Quản lý công việc, <em>tài liệu và lịch họp</em></h1>
+            <p class="lead"><strong>Sổ Việc</strong> là phần mềm văn phòng dành cho cá nhân và cơ quan. Bạn có thể giao việc từ một công văn hoặc biên bản họp, rồi theo dõi người phụ trách và thời hạn ngay trên lịch.</p>
+            <ul class="checks">
+              <li>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m4.5 10.5 3.5 3.5 7.5-7.5"></path>
+                </svg>
+                <span>Xem nhanh lịch trong ngày và các việc sắp trễ hạn</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m4.5 10.5 3.5 3.5 7.5-7.5"></path>
+                </svg>
+                <span>Tìm lại hồ sơ theo số văn bản hoặc từ khóa</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m4.5 10.5 3.5 3.5 7.5-7.5"></path>
+                </svg>
+                <span>Ghi âm cuộc họp, chuyển thành chữ và lập biên bản</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m4.5 10.5 3.5 3.5 7.5-7.5"></path>
+                </svg>
+                <span>Quét giấy tờ, xử lý PDF và căn chỉnh văn bản Word</span>
+              </li>
+            </ul>
+
+            <p class="local-note">Dùng không cần mạng · Dữ liệu lưu trên máy · Không cần tài khoản</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary btn-lg js-dl-win" href="https://github.com/Tagliw/SoViec/releases/download/v1.0.0/SoViec-1.0.0-Setup.exe">
+                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path d="M2.5 3.6 9 2.7v6.6H2.5V3.6Zm7.4-1L17.5 1.5v7.8H9.9V2.6ZM2.5 10.2H9v6.6l-6.5-.9v-5.7Zm7.4 0h7.6V18l-7.6-1.1v-6.7Z"></path>
+                </svg>
+                <span>Tải cho Windows</span>
+              </a>
+              <a class="btn btn-ghost btn-lg" href="#tai-xuong">macOS và Linux</a>
+            </div>
+
+            <div class="platforms" aria-label="Nền tảng hỗ trợ">
+              <span class="chip">
+                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path d="M2.5 3.6 9 2.7v6.6H2.5V3.6Zm7.4-1L17.5 1.5v7.8H9.9V2.6ZM2.5 10.2H9v6.6l-6.5-.9v-5.7Zm7.4 0h7.6V18l-7.6-1.1v-6.7Z"></path>
+                </svg>
+                Windows 10/11 (64-bit)
+                
+              </span>
+              <span class="chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+                  <path d="m7.5 10 3 2.5-3 2.5M12.5 15h4"></path>
+                </svg>
+                Linux (x64)
+                
+              </span>
+              <span class="chip">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M16.365 12.78c-.022-2.203 1.801-3.266 1.883-3.318-1.031-1.506-2.631-1.712-3.195-1.733-1.349-.138-2.648.802-3.334.802-.685 0-1.735-.783-2.858-.762-1.458.022-2.811.857-3.561 2.169-1.529 2.651-.391 6.566 1.09 8.712.726 1.05 1.588 2.226 2.718 2.184 1.095-.044 1.507-.704 2.831-.704 1.324 0 1.698.704 2.847.682 1.178-.022 1.922-1.064 2.641-2.118.836-1.218 1.178-2.398 1.199-2.459-.027-.013-2.292-.879-2.313-3.461h.052ZM14.17 6.325c.601-.732 1.007-1.747.896-2.762-.866.035-1.922.578-2.543 1.309-.554.645-1.044 1.682-.914 2.675.968.075 1.96-.49 2.561-1.222Z"></path>
+                </svg>
+                macOS (Apple Silicon)
+                
+              </span>
+            </div>
+          </div>
+
+          <div class="hero-shot" role="group" aria-label="Ảnh giao diện Sổ Việc">
+            <div class="preview-mode" role="group" aria-label="Giao diện phần mềm">
+              <button type="button" data-mode="light" aria-label="Chế độ sáng" title="Chế độ sáng" aria-pressed="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+              </button>
+              <button type="button" data-mode="dark" aria-label="Chế độ tối" title="Chế độ tối" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+              </button>
+            </div>
+            <div class="frame" role="button" aria-label="Phóng to ảnh giao diện" tabindex="0">
+              <img width="1400" height="900" fetchpriority="high" src="assets/screen-dashboard-light.png" alt="Màn hình chính của Sổ Việc 1.0.0 trên Windows 11">
+            </div>
+            <button class="photo-arrow" type="button" aria-label="Ảnh trước" data-step="-1">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+            </button>
+            <button class="photo-arrow" type="button" aria-label="Ảnh tiếp theo" data-step="1">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      
+
+      
+
+      <section class="section section-white" id="tinh-nang">
+        <div class="wrap">
+          <div class="section-head split">
+            <h2>Khám phá Sổ Việc</h2>
+            <p>Chọn chức năng để xem giao diện. Nhấn vào ảnh để phóng to và chuyển qua các màn hình.</p>
+          </div>
+
+          <div class="showcase">
+            <div class="feature-shot">
+              <div class="frame" role="button" aria-label="Phóng to ảnh giao diện" tabindex="0">
+                <div class="viewport">
+                  <div class="slide is-active" aria-hidden="false">
+                    <img width="1400" height="900" loading="lazy" src="assets/screen-dashboard-light.png" alt="Điều hành – Lịch trong ngày và văn bản đến">
+                    <img width="1400" height="900" loading="lazy" class="dark-preview" src="assets/screen-dashboard-dark.png" alt="">
+                  </div>
+                  <div class="slide" aria-hidden="true">
+                    <img width="1400" height="900" loading="lazy" src="assets/screen-records-light.png" alt="Hồ sơ – Sổ văn bản đến">
+                    <img width="1400" height="900" loading="lazy" class="dark-preview" src="assets/screen-records-dark.png" alt="">
+                  </div>
+                  <div class="slide" aria-hidden="true">
+                    <img width="1400" height="900" loading="lazy" src="assets/screen-calendar-light.png" alt="Lịch công tác – Lịch công tác theo năm">
+                    <img width="1400" height="900" loading="lazy" class="dark-preview" src="assets/screen-calendar-dark.png" alt="">
+                  </div>
+                  <div class="slide" aria-hidden="true">
+                    <img width="1400" height="900" loading="lazy" src="assets/screen-management-light.png" alt="Quản lý – Danh sách công việc và tiến độ">
+                    <img width="1400" height="900" loading="lazy" class="dark-preview" src="assets/screen-management-dark.png" alt="">
+                  </div>
+                  <div class="slide" aria-hidden="true">
+                    <img width="1400" height="900" loading="lazy" src="assets/screen-scan-light.png" alt="Scan &amp; PDF – Công cụ quét và xử lý PDF">
+                    <img width="1400" height="900" loading="lazy" class="dark-preview" src="assets/screen-scan-dark.png" alt="">
+                  </div>
+                  <div class="slide" aria-hidden="true">
+                    <img width="1400" height="900" loading="lazy" src="assets/screen-format-light.png" alt="Định dạng – Trang bìa theo APA 7">
+                    <img width="1400" height="900" loading="lazy" class="dark-preview" src="assets/screen-format-dark.png" alt="">
+                  </div>
+                </div>
+              </div>
+              <div class="caption">
+                <span id="shotCaption">Lịch trong ngày và văn bản đến</span>
+                <span class="caption-tag" id="shotTag">01 / 06</span>
+              </div>
+            </div>
+
+            <div class="acc-list" role="region" aria-label="Xem từng màn hình">
+              <div class="acc is-open" data-caption="Lịch trong ngày và văn bản đến" data-tag="01 / 06">
+                <button class="acc-btn" type="button" aria-expanded="true" aria-controls="detail-0">
+                  <span>Điều hành</span>
+                  <span class="acc-sym" aria-hidden="true">−</span>
+                </button>
+                <div class="acc-body" id="detail-0">Xem lịch họp, kiểm tra việc sắp đến hạn và mở công văn đang chờ xử lý.</div>
+              </div>
+              <div class="acc" data-caption="Sổ văn bản đến" data-tag="02 / 06">
+                <button class="acc-btn" type="button" aria-expanded="false" aria-controls="detail-1">
+                  <span>Hồ sơ</span>
+                  <span class="acc-sym" aria-hidden="true">+</span>
+                </button>
+                <div class="acc-body" id="detail-1">Tra cứu công văn theo số văn bản hoặc từ khóa. Xem người phụ trách, hạn xử lý và tình trạng của từng văn bản.</div>
+              </div>
+              <div class="acc" data-caption="Lịch công tác theo năm" data-tag="03 / 06">
+                <button class="acc-btn" type="button" aria-expanded="false" aria-controls="detail-2">
+                  <span>Lịch công tác</span>
+                  <span class="acc-sym" aria-hidden="true">+</span>
+                </button>
+                <div class="acc-body" id="detail-2">Chọn ngày để xem lịch chi tiết. Bạn có thể xuất lịch dưới dạng tệp .ics để mở trong ứng dụng khác.</div>
+              </div>
+              <div class="acc" data-caption="Danh sách công việc và tiến độ" data-tag="04 / 06">
+                <button class="acc-btn" type="button" aria-expanded="false" aria-controls="detail-3">
+                  <span>Quản lý</span>
+                  <span class="acc-sym" aria-hidden="true">+</span>
+                </button>
+                <div class="acc-body" id="detail-3">Theo dõi hạn hoàn thành và tiến độ của từng người. Trong mục Cuộc họp, bạn có thể ghi âm, lập biên bản và giao việc sau cuộc họp.</div>
+              </div>
+              <div class="acc" data-caption="Công cụ quét và xử lý PDF" data-tag="05 / 06">
+                <button class="acc-btn" type="button" aria-expanded="false" aria-controls="detail-4">
+                  <span>Scan &amp; PDF</span>
+                  <span class="acc-sym" aria-hidden="true">+</span>
+                </button>
+                <div class="acc-body" id="detail-4">Căn thẳng ảnh chụp, nhận dạng chữ tiếng Việt hoặc tiếng Anh. Với PDF, bạn có thể ghép tài liệu, tách trang và đặt mật khẩu.</div>
+              </div>
+              <div class="acc" data-caption="Trang bìa theo APA 7" data-tag="06 / 06">
+                <button class="acc-btn" type="button" aria-expanded="false" aria-controls="detail-5">
+                  <span>Định dạng</span>
+                  <span class="acc-sym" aria-hidden="true">+</span>
+                </button>
+                <div class="acc-body" id="detail-5">Chọn mẫu hành chính hoặc APA 7. Xem trước bố cục trang, chỉnh thông tin và xuất tệp Word để tiếp tục biên tập.</div>
+              </div>
+            </div>
+          </div>
+
+          
+        </div>
+      </section>
+
+      <section class="section section-soft" id="cach-dung">
+        <div class="wrap">
+          <div class="section-head center">
+            <h2>Từ lúc nhận công văn đến khi hoàn tất</h2>
+            <p>Một công văn yêu cầu tổng hợp số liệu quý vừa đến. Đây là cách văn phòng tiếp nhận, phân công và lưu báo cáo trong Sổ Việc.</p>
+          </div>
+
+          <div class="steps">
+            <article class="step">
+              <div class="step-top">
+                <div class="step-num">1</div>
+                <div class="step-line" aria-hidden="true"></div>
+              </div>
+              <h3>Vào sổ văn bản</h3>
+              <p>Trong Hồ sơ, chọn Tiếp nhận. Nhập số ký hiệu, cơ quan gửi và ngày nhận, rồi đính kèm bản gốc.</p>
+            </article>
+
+            <article class="step">
+              <div class="step-top">
+                <div class="step-num">2</div>
+                <div class="step-line" aria-hidden="true"></div>
+              </div>
+              <h3>Phân công</h3>
+              <p>Mở văn bản vừa lưu và chọn Giao việc. Ghi rõ số liệu cần tổng hợp, người chủ trì và hạn nộp.</p>
+            </article>
+
+            <article class="step">
+              <div class="step-top">
+                <div class="step-num">3</div>
+                <div class="step-line" aria-hidden="true"></div>
+              </div>
+              <h3>Theo dõi thời hạn</h3>
+              <p>Chọn “Đưa vào lịch công tác” để theo dõi hạn nộp. Khi có số liệu mới, cập nhật tiến độ trong công việc.</p>
+            </article>
+
+            <article class="step">
+              <div class="step-top">
+                <div class="step-num">4</div>
+                <div class="step-line" aria-hidden="true"></div>
+              </div>
+              <h3>Lưu kết quả</h3>
+              <p>Thêm báo cáo vào kho tài liệu theo mã hồ sơ. Sau khi kiểm tra các việc liên quan, đánh dấu văn bản đã xử lý.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-dark" id="rieng-tu">
+        <div class="wrap">
+          <div class="section-head split">
+            <h2>Dữ liệu và cấu hình máy</h2>
+            <p>Hồ sơ, tệp đính kèm và bản ghi cuộc họp được lưu trên máy. Mỗi máy có một sổ riêng.</p>
+          </div>
+
+          <div class="privacy-grid">
+            <div class="points">
+              <div class="point">
+                <h3>Xử lý trên máy</h3>
+                <p>Bạn có thể tra cứu hồ sơ, nhận dạng chữ và chép lời mà không cần tải tài liệu lên dịch vụ trực tuyến.</p>
+              </div>
+              <div class="point">
+                <h3>Mô hình ngoại tuyến</h3>
+                <p>Thời gian chép lời phụ thuộc vào bộ xử lý và độ dài bản ghi. Với máy 8 GB RAM, nên hoàn tất chép lời trước khi chạy tác vụ AI khác.</p>
+              </div>
+              <div class="point">
+                <h3>Sao lưu và bàn giao</h3>
+                <p>Trong Quản lý → Bàn giao, chọn Sao lưu cả tệp (.zip) để giữ cả dữ liệu sổ, tệp đính kèm và bản ghi cuộc họp.</p>
+              </div>
+            </div>
+
+            <div class="spec-card">
+              <div class="spec-head">
+                Thông tin nhanh
+                <span>Bản 1.0.0</span>
+              </div>
+              <table class="spec-table">
+                <tbody>
+                  <tr>
+                    <th>Phiên bản</th>
+                    <td>1.0.0 (64-bit)</td>
+                  </tr>
+                  <tr>
+                    <th>Hệ điều hành</th>
+                    <td>Windows 10/11 x64 · macOS trên Apple Silicon · Linux x64</td>
+                  </tr>
+                  <tr>
+                    <th>RAM đề xuất</th>
+                    <td>8 GB trở lên</td>
+                  </tr>
+                  <tr>
+                    <th>Chép lời và tóm tắt</th>
+                    <td>Xử lý bằng CPU</td>
+                  </tr>
+                  <tr>
+                    <th>Nhận dạng chữ</th>
+                    <td>Tiếng Việt và tiếng Anh</td>
+                  </tr>
+                  <tr>
+                    <th>Định dạng hỗ trợ</th>
+                    <td>DOCX, XLSX, PDF, ICS và ZIP</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="tai-xuong">
+        <div class="wrap">
+          <div class="section-head split">
+            <h2>Tải Sổ Việc 1.0.0</h2>
+            <p>Chọn bộ cài theo hệ điều hành. Ba gói đầy đủ đều có sẵn mô hình chép lời và tóm tắt.</p>
+          </div>
+
+          <div class="downloads">
+            <article class="dl dl-ready">
+              <div class="dl-head">
+                <div class="dl-os">
+                  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path d="M2.5 3.6 9 2.7v6.6H2.5V3.6Zm7.4-1L17.5 1.5v7.8H9.9V2.6ZM2.5 10.2H9v6.6l-6.5-.9v-5.7Zm7.4 0h7.6V18l-7.6-1.1v-6.7Z"></path>
+                  </svg>
+                  <h3>Windows</h3>
+                </div>
+                <span class="badge badge-ok">x64</span>
+              </div>
+              <p>Một tệp cài đặt cho ứng dụng, mô hình và các thành phần Microsoft cần thiết.</p>
+              <ul>
+                <li>Windows 10 hoặc Windows 11, 64 bit</li>
+                <li>WebView2 và Visual C++ x64 đi kèm</li>
+                <li>Có thể cần quyền quản trị để cài thư viện</li>
+              </ul>
+              <div class="dl-foot">
+                <a class="btn btn-primary btn-lg js-dl-win" href="https://github.com/Tagliw/SoViec/releases/download/v1.0.0/SoViec-1.0.0-Setup.exe">Tải cho Windows · 1,95 GB</a>
+                <span class="dl-sub">Bộ cài .exe</span>
+              </div>
+            </article>
+
+            <article class="dl dl-ready">
+              <div class="dl-head">
+                <div class="dl-os">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+                    <path d="m7.5 10 3 2.5-3 2.5M12.5 15h4"></path>
+                  </svg>
+                  <h3>Linux</h3>
+                </div>
+                <span class="badge badge-ok">x86_64</span>
+              </div>
+              <p>Chọn gói đầy đủ để chép lời và tóm tắt. Bản .deb và AppImage không kèm hai mô hình này.</p>
+              <ul>
+                <li>Đã thử trên Ubuntu 24.04</li>
+                <li>Trình cài kiểm tra thư viện hệ thống</li>
+                <li>Có thể cần mạng để tải gói còn thiếu</li>
+              </ul>
+              <div class="dl-foot">
+                <a class="btn btn-primary btn-lg js-dl-linux" href="https://github.com/Tagliw/SoViec/releases/download/v1.0.0/SoViec-1.0.0-linux-x64-setup.tar.gz">Tải cho Linux · 1,68 GB</a>
+                <div class="dl-links">
+                  <a class="js-dl-linux" href="https://github.com/Tagliw/SoViec/releases/download/v1.0.0/SoViec-1.0.0-linux-x64.AppImage">AppImage</a>
+                  <a class="js-dl-linux" href="https://github.com/Tagliw/SoViec/releases/download/v1.0.0/SoViec-1.0.0-linux-amd64.deb">Debian / Ubuntu (.deb)</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="dl dl-ready">
+              <div class="dl-head">
+                <div class="dl-os">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M16.365 12.78c-.022-2.203 1.801-3.266 1.883-3.318-1.031-1.506-2.631-1.712-3.195-1.733-1.349-.138-2.648.802-3.334.802-.685 0-1.735-.783-2.858-.762-1.458.022-2.811.857-3.561 2.169-1.529 2.651-.391 6.566 1.09 8.712.726 1.05 1.588 2.226 2.718 2.184 1.095-.044 1.507-.704 2.831-.704 1.324 0 1.698.704 2.847.682 1.178-.022 1.922-1.064 2.641-2.118.836-1.218 1.178-2.398 1.199-2.459-.027-.013-2.292-.879-2.313-3.461h.052ZM14.17 6.325c.601-.732 1.007-1.747.896-2.762-.866.035-1.922.578-2.543 1.309-.554.645-1.044 1.682-.914 2.675.968.075 1.96-.49 2.561-1.222Z"></path>
+                  </svg>
+                  <h3>macOS</h3>
+                </div>
+                <span class="badge badge-ok">Apple Silicon</span>
+              </div>
+              <p>Dùng gói .pkg để cài theo hướng dẫn của macOS hoặc chọn .dmg để kéo ứng dụng vào Applications.</p>
+              <ul>
+                <li>Máy Mac dùng chip dòng M</li>
+                <li>Khuyến nghị macOS 14 trở lên</li>
+                <li>Nhận dạng văn bản bằng Apple Vision</li>
+              </ul>
+              <div class="dl-foot">
+                <a class="btn btn-primary btn-lg js-dl-mac" href="https://github.com/Tagliw/SoViec/releases/download/v1.0.0/SoViec-1.0.0-macos-arm64.pkg">Tải cho macOS · 1,54 GB</a>
+                <div class="dl-links">
+                  <a class="js-dl-mac" href="https://github.com/Tagliw/SoViec/releases/download/v1.0.0/SoViec-1.0.0-macos-arm64.dmg">Ảnh đĩa .dmg · 1,56 GB</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <details class="guide">
+            <summary>Hướng dẫn cài đặt theo hệ điều hành</summary>
+            <ol>
+              <li><strong>Windows</strong> — Mở tệp .exe, chọn thư mục và nhấn Cài đặt. Trình cài chỉ bổ sung thành phần còn thiếu.</li>
+              <li><strong>Linux</strong> — Giải nén tệp .tar.gz. Mở Terminal trong thư mục SoViec-Setup và chạy <code>./setup-linux.sh</code>. Với bản Debian, chạy <code>sudo apt install ./SoViec-1.0.0-linux-amd64.deb</code> tại thư mục tải về.</li>
+              <li><strong>macOS</strong> — Mở tệp .pkg và làm theo hướng dẫn. Với tệp .dmg, kéo Sổ Việc vào Applications.</li>
+            </ol>
+          </details><a class="hash" href="SHA256SUMS.txt">Kiểm tra mã SHA-256 của bộ cài</a>
+        </div>
+      </section>
+
+      <section class="section section-white" id="cau-hoi">
+        <div class="wrap">
+          <div class="section-head center">
+            <h2>Câu hỏi thường gặp</h2>
+            <p>Chọn chủ đề để xem hướng dẫn.</p>
+          </div>
+
+          <div class="faq">
+            <div class="faq-tabs" role="tablist" aria-label="Nhóm câu hỏi">
+              <button class="faq-tab" type="button" role="tab" id="t0" aria-controls="p0" aria-selected="true">
+                <span>Bắt đầu sử dụng</span>
+                <span class="faq-count">4</span>
+              </button>
+              <button class="faq-tab" type="button" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">
+                <span>Cuộc họp và tìm kiếm</span>
+                <span class="faq-count">3</span>
+              </button>
+              <button class="faq-tab" type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">
+                <span>Văn bản và tài liệu</span>
+                <span class="faq-count">3</span>
+              </button>
+              <button class="faq-tab" type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">
+                <span>Dữ liệu và giấy phép</span>
+                <span class="faq-count">3</span>
+              </button>
+            </div>
+
+            <div class="faq-box">
+              <div class="faq-scroll">
+                <div class="faq-panel" role="tabpanel" id="p0" aria-labelledby="t0">
+                  <details class="faq-item" open>
+                    <summary class="faq-q">Có cần tài khoản hoặc Internet không?</summary>
+                    <div class="faq-a">
+                      <p>Không cần đăng ký tài khoản. Sau khi cài đủ thư viện và mô hình, bạn có thể làm việc ngoại tuyến. Linux có thể cần kết nối mạng trong lúc cài đặt.</p>
+                    </div>
+                  </details>
+
+                  <details class="faq-item">
+                    <summary class="faq-q">Máy có 8 GB RAM dùng được không?</summary>
+                    <div class="faq-a">
+                      <p>8 GB là mức đề xuất cho công việc văn phòng. Khi xử lý bản ghi dài, hãy đóng các ứng dụng không cần thiết để dành bộ nhớ cho chép lời.</p>
+                    </div>
+                  </details>
+
+                  <details class="faq-item">
+                    <summary class="faq-q">Cài đặt có cần quyền quản trị không?</summary>
+                    <div class="faq-a">
+                      <p>Trên Windows, ứng dụng được cài cho tài khoản hiện tại. Hệ điều hành có thể yêu cầu quyền quản trị khi cần bổ sung thư viện. Trên Linux, việc cài các gói hệ thống thường cần quyền này.</p>
+                    </div>
+                  </details>
+
+                  <details class="faq-item">
+                    <summary class="faq-q">Nên tải bản Linux nào?</summary>
+                    <div class="faq-a">
+                      <p>Gói .tar.gz đi kèm mô hình chép lời và tóm tắt. Chọn .deb để quản lý ứng dụng bằng APT trên Ubuntu hoặc Debian. AppImage phù hợp khi muốn chạy ứng dụng trực tiếp trên máy đã đủ thư viện.</p>
+                    </div>
+                  </details>
+                </div>
+
+                <div class="faq-panel" role="tabpanel" id="p1" aria-labelledby="t1">
+                  <details class="faq-item" open>
+                    <summary class="faq-q">Có thể sửa lời thoại và tên người nói không?</summary>
+                    <div class="faq-a">
+                      <p>Có. Chọn một dòng để nghe lại từ mốc thời gian tương ứng. Nếu nhiều đoạn thuộc cùng một người, bạn có thể đổi tên cả nhóm. Nên đối chiếu với bản ghi khi nhiều người nói cùng lúc.</p>
+                    </div>
+                  </details>
+
+                  <details class="faq-item">
+                    <summary class="faq-q">Đọc với AI hỗ trợ những thao tác nào?</summary>
+                    <div class="faq-a">
+                      <p>Bạn có thể trích ý chính, đặt câu hỏi về đoạn đang đọc hoặc lập danh sách việc cần làm. Hãy đối chiếu tên, số liệu và thời hạn với văn bản gốc trước khi lưu.</p>
+                    </div>
+                  </details>
+
+                  <details class="faq-item">
+                    <summary class="faq-q">Làm cách nào để tìm hồ sơ khi không nhớ số văn bản?</summary>
+                    <div class="faq-a">
+                      <p>Nhấn <code>Ctrl + K</code> và nhập một phần tên hồ sơ. Tìm nhanh hỗ trợ cả từ khóa tiếng Việt không dấu.</p>
+                    </div>
+                  </details>
+                </div>
+
+                <div class="faq-panel" role="tabpanel" id="p2" aria-labelledby="t2">
+                  <details class="faq-item" open>
+                    <summary class="faq-q">Có những mẫu trình bày văn bản nào?</summary>
+                    <div class="faq-a">
+                      <p>Phần Định dạng có mẫu văn bản hành chính theo Nghị định 30 và mẫu APA 7. Kiểm tra thông tin cơ quan, người ký hoặc tài liệu tham khảo trước khi xuất Word.</p>
+                    </div>
+                  </details>
+
+                  <details class="faq-item">
+                    <summary class="faq-q">Làm thế nào để lấy văn bản từ ảnh chụp?</summary>
+                    <div class="faq-a">
+                      <p>Mở Scan &amp; PDF, chọn ảnh và căn bốn góc theo mép giấy. Chọn ngôn ngữ nhận dạng, sau đó đọc toàn trang hoặc một vùng. Kiểm tra lại dấu tiếng Việt, tên riêng và số liệu.</p>
+                    </div>
+                  </details>
+
+                  <details class="faq-item">
+                    <summary class="faq-q">Có thể dùng lại danh sách công việc trong Excel không?</summary>
+                    <div class="faq-a">
+                      <p>Trong Quản lý, mở Công việc và chọn Nhập Excel. Nếu có nhiều bảng cùng tiêu đề cột, dùng chức năng Gộp bảng trong Bảng riêng.</p>
+                    </div>
+                  </details>
+                </div>
+
+                <div class="faq-panel" role="tabpanel" id="p3" aria-labelledby="t3">
+                  <details class="faq-item" open>
+                    <summary class="faq-q">Sổ Việc lưu dữ liệu ở đâu?</summary>
+                    <div class="faq-a">
+                      <p>Mỗi máy có một sổ riêng. Trên Windows, thư mục mặc định là <code>%LOCALAPPDATA%\SoViec</code>. Nếu xóa nhầm một mục, hãy kiểm tra Thùng rác trong Quản lý.</p>
+                    </div>
+                  </details>
+
+                  <details class="faq-item">
+                    <summary class="faq-q">Nên dùng ZIP hay JSON khi chuyển máy?</summary>
+                    <div class="faq-a">
+                      <p>Chọn ZIP nếu cần mang theo tệp đính kèm và bản ghi âm. JSON chỉ chứa dữ liệu sổ. Trước khi xóa bản cũ, hãy mở thử hồ sơ và tệp đính kèm trên máy mới.</p>
+                    </div>
+                  </details>
+
+                  <details class="faq-item">
+                    <summary class="faq-q">Giấy phép MIT áp dụng cho phần nào?</summary>
+                    <div class="faq-a">
+                      <p>Mã nguồn trang web được phát hành theo giấy phép MIT. Giấy phép của các thư viện và mô hình được lưu trong bộ cài.</p>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div>
+            <a class="brand" href="#gioi-thieu">
+              <img loading="lazy" src="assets/icon.png" alt="" width="24" height="24">
+              <span class="brand-name">Sổ Việc</span>
+              <span class="ver">1.0.0</span>
+            </a>
+            <p>Quản lý văn bản, lịch công tác và cuộc họp trên Windows, macOS và Linux.</p>
+          </div>
+
+          <nav class="footer-nav" aria-label="Liên kết nhanh">
+            <a href="#tinh-nang">Tính năng</a>
+            <a href="#cach-dung">Cách dùng</a>
+            <a href="#tai-xuong">Tải về</a>
+            <a href="#cau-hoi">Hỏi đáp</a>
+            <a href="LICENSE">Giấy phép MIT</a>
+            <a href="https://github.com/Tagliw/SoViec" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </nav>
+        </div>
+
+        <div class="footer-copy">© 2026 Đoàn Nhật Minh</div>
+      </div>
+    </footer>
+
+    
+  
+
+  <dialog aria-label="Ảnh giao diện">
+      <div class="zoom-tools"><button class="close-image" aria-label="Đóng ảnh">Đóng ×</button></div>
+      <div class="large-shot"></div>
+    </dialog>
+  </body></html>
